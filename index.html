@@ -1,0 +1,820 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Joel Import – Pièces Mercedes-Benz Camions</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <script>
+    tailwind.config={theme:{extend:{colors:{mb:{dark:'#0a0a0a',gray:'#141414',silver:'#C0C0C0'}},animation:{'float':'float 6s ease-in-out infinite','slide-up':'slideUp .35s ease-out','fade-in':'fadeIn .3s ease','pulse-slow':'pulse 3s cubic-bezier(.4,0,.6,1) infinite'},keyframes:{float:{'0%,100%':{transform:'translateY(0)'},'50%':{transform:'translateY(-10px)'}},slideUp:{'0%':{opacity:0,transform:'translateY(24px)'},'100%':{opacity:1,transform:'translateY(0)'}},fadeIn:{'0%':{opacity:0},'100%':{opacity:1}}}}}}
+  </script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Montserrat:wght@700;800;900&display=swap');
+    *{margin:0;padding:0;box-sizing:border-box}
+    body{font-family:'Inter',sans-serif;background:#050505;color:#e2e8f0;scroll-behavior:smooth}
+    h1,h2,h3,h4,h5,h6{font-family:'Montserrat',sans-serif;font-weight:800;line-height:1.15}
+    .silver-text{background:linear-gradient(135deg,#C0C0C0,#e8e8e8,#a0a0a0);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+    .card-lift{transition:transform .3s,box-shadow .3s}
+    .card-lift:hover{transform:translateY(-6px);box-shadow:0 20px 40px rgba(0,0,0,.5)}
+    .badge-fast{background:linear-gradient(135deg,#10b981,#059669)}
+    .badge-drop{background:linear-gradient(135deg,#f59e0b,#d97706)}
+    .chip{transition:all .2s}
+    .chip:hover,.chip.active{background:#0ea5e9;color:#fff;transform:scale(1.04)}
+    .wa-float{animation:float 3s ease-in-out infinite;box-shadow:0 6px 24px rgba(37,211,102,.45)}
+    .wa-float:hover{transform:scale(1.12)!important;box-shadow:0 10px 32px rgba(37,211,102,.6)!important}
+    .img-zoom{transition:transform .45s}
+    .pcard:hover .img-zoom{transform:scale(1.07)}
+    ::-webkit-scrollbar{width:6px;height:6px}
+    ::-webkit-scrollbar-track{background:#111}
+    ::-webkit-scrollbar-thumb{background:linear-gradient(#0ea5e9,#0369a1);border-radius:3px}
+    .cat-scroll::-webkit-scrollbar{height:0}
+    @media(max-width:640px){.hero-t{font-size:2rem!important}.hero-s{font-size:1rem!important}}
+    .line-clamp-1{display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+    .line-clamp-2{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+    .glass{background:rgba(255,255,255,.04);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.08)}
+  </style>
+</head>
+<body class="antialiased">
+
+  <!-- ========== HEADER ========== -->
+  <header class="sticky top-0 z-50 bg-black/80 backdrop-blur-xl border-b border-white/5">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 lg:h-[72px]">
+        <a href="#" class="flex items-center gap-3 group">
+          <div class="w-10 h-10 rounded-full bg-gradient-to-br from-slate-400 to-slate-600 flex items-center justify-center border border-white/10 group-hover:border-white/25 transition">
+            <i class="fas fa-truck-monster text-black text-lg"></i>
+          </div>
+          <div class="leading-tight">
+            <div class="font-extrabold text-lg tracking-tight">JOEL IMPORT</div>
+            <div class="text-[11px] text-slate-400 tracking-wide">MERCEDES-BENZ TRUCK PARTS</div>
+          </div>
+        </a>
+        <nav class="hidden lg:flex items-center gap-1">
+          <a href="#catalogue" class="px-4 py-2 rounded-lg hover:bg-white/5 text-sm font-medium text-slate-300 hover:text-white transition">Catalogue</a>
+          <a href="#livraison" class="px-4 py-2 rounded-lg hover:bg-white/5 text-sm font-medium text-slate-300 hover:text-white transition">Livraison</a>
+          <a href="#modeles" class="px-4 py-2 rounded-lg hover:bg-white/5 text-sm font-medium text-slate-300 hover:text-white transition">Modèles</a>
+          <a href="#contact" class="px-4 py-2 rounded-lg hover:bg-white/5 text-sm font-medium text-slate-300 hover:text-white transition">Contact</a>
+        </nav>
+        <div class="flex items-center gap-3">
+          <div class="hidden md:relative">
+            <input id="hdr-search" type="text" placeholder="Rechercher..." class="w-52 lg:w-64 px-4 py-2 pl-9 rounded-full bg-white/5 border border-white/10 text-sm text-white placeholder-slate-500 focus:outline-none focus:ring-1 focus:ring-sky-500 focus:border-transparent">
+            <i class="fas fa-search absolute left-3 top-1/2 -translate-y-1/2 text-slate-500 text-xs"></i>
+          </div>
+          <button id="cart-btn" class="relative p-2.5 rounded-full hover:bg-white/5 transition group">
+            <i class="fas fa-shopping-cart text-lg group-hover:text-sky-400 transition"></i>
+            <span id="cart-count" class="absolute -top-0.5 -right-0.5 bg-red-500 text-[10px] font-bold w-[18px] h-[18px] rounded-full flex items-center justify-center hidden">0</span>
+          </button>
+          <button id="mob-btn" class="lg:hidden p-2.5 rounded-lg hover:bg-white/5 transition"><i class="fas fa-bars text-lg"></i></button>
+        </div>
+      </div>
+    </div>
+    <div id="mob-menu" class="lg:hidden hidden bg-black/95 border-t border-white/5 px-4 py-4 space-y-1">
+      <a href="#catalogue" class="block px-4 py-3 rounded-lg hover:bg-white/5 text-sm font-medium">Catalogue</a>
+      <a href="#livraison" class="block px-4 py-3 rounded-lg hover:bg-white/5 text-sm font-medium">Livraison</a>
+      <a href="#modeles" class="block px-4 py-3 rounded-lg hover:bg-white/5 text-sm font-medium">Modèles</a>
+      <a href="#contact" class="block px-4 py-3 rounded-lg hover:bg-white/5 text-sm font-medium">Contact</a>
+      <div class="relative mt-2"><input id="mob-search" type="text" placeholder="Rechercher une pièce..." class="w-full px-4 py-3 pl-9 rounded-xl bg-white/5 border border-white/10 text-sm text-white placeholder-slate-500 focus:outline-none focus:ring-1 focus:ring-sky-500"><i class="fas fa-search absolute left-3 top-1/2 -translate-y-1/2 text-slate-500 text-xs"></i></div>
+    </div>
+  </header>
+
+  <!-- ========== HERO ========== -->
+  <section class="relative overflow-hidden bg-gradient-to-b from-black via-[#0a0a0a] to-black">
+    <div class="absolute inset-0" style="background:radial-gradient(ellipse at 30% 50%,rgba(14,165,233,.06),transparent 60%),radial-gradient(ellipse at 70% 80%,rgba(16,185,129,.04),transparent 50%)"></div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 lg:py-28 relative z-10">
+      <div class="grid lg:grid-cols-2 gap-12 items-center">
+        <div class="space-y-7">
+          <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full glass text-sm font-medium text-sky-300">
+            <i class="fas fa-plane-departure"></i> Livraison rapide depuis Dubaï
+          </div>
+          <h1 class="hero-t text-4xl sm:text-5xl lg:text-[3.5rem] leading-[1.1]">
+            Pièces <span class="silver-text">Mercedes-Benz</span><br>
+            <span class="text-sky-400">Camions</span> d'Origine
+          </h1>
+          <p class="hero-s text-base lg:text-lg text-slate-400 max-w-lg leading-relaxed">
+            Pièces détachées authentiques pour camions Mercedes-Benz.
+            <span class="text-white font-semibold">Stock disponible en 48h</span> ou commande spéciale via dropshipping.
+          </p>
+          <div class="flex flex-wrap gap-3">
+            <a href="#catalogue" class="inline-flex items-center gap-2 px-7 py-3.5 bg-sky-500 hover:bg-sky-600 text-white font-semibold rounded-xl transition shadow-lg shadow-sky-500/20 hover:shadow-sky-500/30 hover:-translate-y-0.5">
+              <i class="fas fa-search text-sm"></i> Voir le catalogue
+            </a>
+            <a href="https://wa.me/237698976457" target="_blank" class="inline-flex items-center gap-2 px-7 py-3.5 glass hover:bg-white/10 text-white font-semibold rounded-xl transition">
+              <i class="fab fa-whatsapp text-green-400"></i> WhatsApp
+            </a>
+          </div>
+          <div class="flex flex-wrap gap-x-5 gap-y-2 text-xs text-slate-400">
+            <span><i class="fas fa-check-circle text-emerald-400 mr-1.5"></i>Pièces d'origine</span>
+            <span><i class="fas fa-check-circle text-emerald-400 mr-1.5"></i>Livraison 48h</span>
+            <span><i class="fas fa-check-circle text-emerald-400 mr-1.5"></i>Paiement sécurisé</span>
+          </div>
+        </div>
+        <div class="relative hidden lg:block">
+          <div class="rounded-2xl overflow-hidden border border-white/10 animate-float bg-gradient-to-br from-slate-900 to-black aspect-square flex items-center justify-center">
+            <div class="text-center p-10">
+              <i class="fas fa-truck text-[7rem] text-white/5 mb-4"></i>
+              <div class="text-3xl font-black text-white/90">Mercedes-Benz</div>
+              <div class="text-slate-500 mt-1">Actros &bull; Arocs &bull; Atego &bull; Unimog &bull; Axor</div>
+              <div class="inline-flex items-center gap-2 mt-5 px-4 py-2 glass rounded-full text-xs text-sky-300 font-medium"><i class="fas fa-warehouse"></i> +100 pièces en catalogue</div>
+            </div>
+          </div>
+          <div class="absolute top-4 right-4 badge-fast text-white px-3 py-1 rounded-full text-xs font-bold shadow-lg animate-pulse-slow"><i class="fas fa-bolt mr-1"></i>48H</div>
+          <div class="absolute bottom-4 left-4 glass px-4 py-2 rounded-xl"><div class="text-[10px] text-slate-400">WhatsApp</div><div class="font-bold text-sm">+237 6 98 97 64 57</div></div>
+          <div class="absolute -top-10 -right-10 w-40 h-40 bg-sky-500/10 rounded-full blur-3xl"></div>
+          <div class="absolute -bottom-10 -left-10 w-48 h-48 bg-emerald-500/10 rounded-full blur-3xl"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== STATS BAR ========== -->
+  <section class="border-y border-white/5 bg-[#0a0a0a]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-6 text-center">
+        <div><div class="text-2xl lg:text-3xl font-black text-white">100+</div><div class="text-xs text-slate-500 mt-1">Pièces en catalogue</div></div>
+        <div><div class="text-2xl lg:text-3xl font-black text-white">48h</div><div class="text-xs text-slate-500 mt-1">Livraison stock rapide</div></div>
+        <div><div class="text-2xl lg:text-3xl font-black text-white">5</div><div class="text-xs text-slate-500 mt-1">Modèles couverts</div></div>
+        <div><div class="text-2xl lg:text-3xl font-black text-white">15min</div><div class="text-xs text-slate-500 mt-1">Temps de réponse moyen</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== LIVRAISON ========== -->
+  <section id="livraison" class="py-20 bg-[#080808]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-14">
+        <h2 class="text-3xl lg:text-4xl font-black mb-3">Deux Modes de Livraison</h2>
+        <p class="text-slate-500 max-w-xl mx-auto">Choisissez entre rapidité et catalogue étendu</p>
+      </div>
+      <div class="grid md:grid-cols-2 gap-6 max-w-5xl mx-auto">
+        <div class="card-lift rounded-2xl p-7 border border-emerald-500/20 bg-gradient-to-br from-emerald-500/5 to-transparent relative overflow-hidden">
+          <div class="absolute top-0 right-0 badge-fast text-white px-4 py-1.5 rounded-bl-xl text-xs font-bold"><i class="fas fa-bolt mr-1"></i>RAPIDE</div>
+          <div class="flex items-start gap-4 mb-5">
+            <div class="w-12 h-12 rounded-xl bg-emerald-500/15 flex items-center justify-center flex-shrink-0"><i class="fas fa-plane-departure text-emerald-400 text-xl"></i></div>
+            <div><h3 class="text-lg font-bold text-emerald-300">Stock Physique – 48h</h3><p class="text-sm text-slate-400">Pièces disponibles à Dubaï</p></div>
+          </div>
+          <ul class="space-y-2.5 mb-5 text-sm text-slate-300">
+            <li class="flex items-start gap-2.5"><i class="fas fa-check text-emerald-400 mt-0.5 text-xs"></i>Pièces en stock limité à Dubaï</li>
+            <li class="flex items-start gap-2.5"><i class="fas fa-check text-emerald-400 mt-0.5 text-xs"></i>Expédition par avion sous 24h</li>
+            <li class="flex items-start gap-2.5"><i class="fas fa-check text-emerald-400 mt-0.5 text-xs"></i>Livraison au Cameroun en <strong class="text-emerald-300">48h</strong></li>
+            <li class="flex items-start gap-2.5"><i class="fas fa-check text-emerald-400 mt-0.5 text-xs"></i>Suivi temps réel par WhatsApp</li>
+          </ul>
+          <div class="glass rounded-xl p-3 flex justify-between items-center"><span class="text-xs text-slate-400">Délai estimé</span><span class="font-bold text-emerald-300">2 jours</span></div>
+        </div>
+        <div class="card-lift rounded-2xl p-7 border border-amber-500/20 bg-gradient-to-br from-amber-500/5 to-transparent relative overflow-hidden">
+          <div class="absolute top-0 right-0 badge-drop text-white px-4 py-1.5 rounded-bl-xl text-xs font-bold"><i class="fas fa-globe mr-1"></i>GLOBAL</div>
+          <div class="flex items-start gap-4 mb-5">
+            <div class="w-12 h-12 rounded-xl bg-amber-500/15 flex items-center justify-center flex-shrink-0"><i class="fas fa-warehouse text-amber-400 text-xl"></i></div>
+            <div><h3 class="text-lg font-bold text-amber-300">Commande Spéciale</h3><p class="text-sm text-slate-400">Catalogue étendu via dropshipping</p></div>
+          </div>
+          <ul class="space-y-2.5 mb-5 text-sm text-slate-300">
+            <li class="flex items-start gap-2.5"><i class="fas fa-check text-amber-400 mt-0.5 text-xs"></i>Accès à tout le catalogue Mercedes</li>
+            <li class="flex items-start gap-2.5"><i class="fas fa-check text-amber-400 mt-0.5 text-xs"></i>Commande transmise au fournisseur</li>
+            <li class="flex items-start gap-2.5"><i class="fas fa-check text-amber-400 mt-0.5 text-xs"></i>Livraison en <strong class="text-amber-300">7-15 jours</strong></li>
+            <li class="flex items-start gap-2.5"><i class="fas fa-check text-amber-400 mt-0.5 text-xs"></i>Prix compétitifs sur pièces rares</li>
+          </ul>
+          <div class="glass rounded-xl p-3 flex justify-between items-center"><span class="text-xs text-slate-400">Délai estimé</span><span class="font-bold text-amber-300">7-15 jours</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== CATALOGUE ========== -->
+  <section id="catalogue" class="py-20 bg-[#050505]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-10">
+        <h2 class="text-3xl lg:text-4xl font-black mb-3">Catalogue Pièces</h2>
+        <p class="text-slate-500 max-w-xl mx-auto">100+ pièces détachées pour camions Mercedes-Benz</p>
+      </div>
+
+      <!-- Category filters -->
+      <div class="mb-5">
+        <div id="cat-filters" class="cat-scroll flex gap-2 overflow-x-auto pb-2 justify-start lg:justify-center">
+          <button class="chip active flex-shrink-0 flex items-center gap-1.5 px-4 py-2 rounded-full bg-sky-500 text-white text-sm font-medium" data-cat="all"><i class="fas fa-th text-xs"></i> Toutes</button>
+          <button class="chip flex-shrink-0 flex items-center gap-1.5 px-4 py-2 rounded-full bg-white/5 border border-white/10 text-slate-400 text-sm font-medium" data-cat="filtres"><i class="fas fa-filter text-xs"></i> Filtres</button>
+          <button class="chip flex-shrink-0 flex items-center gap-1.5 px-4 py-2 rounded-full bg-white/5 border border-white/10 text-slate-400 text-sm font-medium" data-cat="freinage"><i class="fas fa-compact-disc text-xs"></i> Freinage</button>
+          <button class="chip flex-shrink-0 flex items-center gap-1.5 px-4 py-2 rounded-full bg-white/5 border border-white/10 text-slate-400 text-sm font-medium" data-cat="moteur"><i class="fas fa-cogs text-xs"></i> Moteur</button>
+          <button class="chip flex-shrink-0 flex items-center gap-1.5 px-4 py-2 rounded-full bg-white/5 border border-white/10 text-slate-400 text-sm font-medium" data-cat="suspension"><i class="fas fa-arrows-up-down text-xs"></i> Suspension</button>
+          <button class="chip flex-shrink-0 flex items-center gap-1.5 px-4 py-2 rounded-full bg-white/5 border border-white/10 text-slate-400 text-sm font-medium" data-cat="electricite"><i class="fas fa-bolt text-xs"></i> Électricité</button>
+          <button class="chip flex-shrink-0 flex items-center gap-1.5 px-4 py-2 rounded-full bg-white/5 border border-white/10 text-slate-400 text-sm font-medium" data-cat="transmission"><i class="fas fa-gears text-xs"></i> Transmission</button>
+          <button class="chip flex-shrink-0 flex items-center gap-1.5 px-4 py-2 rounded-full bg-white/5 border border-white/10 text-slate-400 text-sm font-medium" data-cat="refroidissement"><i class="fas fa-temperature-low text-xs"></i> Refroidissement</button>
+          <button class="chip flex-shrink-0 flex items-center gap-1.5 px-4 py-2 rounded-full bg-white/5 border border-white/10 text-slate-400 text-sm font-medium" data-cat="carrosserie"><i class="fas fa-car-side text-xs"></i> Carrosserie</button>
+        </div>
+      </div>
+
+      <!-- Model filters + search -->
+      <div class="flex flex-col sm:flex-row gap-3 mb-8 items-center">
+        <div id="model-filters" class="flex flex-wrap gap-2 justify-center">
+          <button class="chip active px-3 py-1.5 rounded-full bg-sky-500 text-white text-xs font-medium" data-model="all">Tous modèles</button>
+          <button class="chip px-3 py-1.5 rounded-full bg-white/5 border border-white/10 text-slate-400 text-xs font-medium" data-model="actros">Actros</button>
+          <button class="chip px-3 py-1.5 rounded-full bg-white/5 border border-white/10 text-slate-400 text-xs font-medium" data-model="arocs">Arocs</button>
+          <button class="chip px-3 py-1.5 rounded-full bg-white/5 border border-white/10 text-slate-400 text-xs font-medium" data-model="atego">Atego</button>
+          <button class="chip px-3 py-1.5 rounded-full bg-white/5 border border-white/10 text-slate-400 text-xs font-medium" data-model="unimog">Unimog</button>
+          <button class="chip px-3 py-1.5 rounded-full bg-white/5 border border-white/10 text-slate-400 text-xs font-medium" data-model="axor">Axor</button>
+        </div>
+        <div class="relative w-full sm:w-auto sm:ml-auto">
+          <input id="search" type="text" placeholder="Rechercher (nom, réf...)..." class="w-full sm:w-64 px-4 py-2.5 pl-9 rounded-xl bg-white/5 border border-white/10 text-sm text-white placeholder-slate-500 focus:outline-none focus:ring-1 focus:ring-sky-500">
+          <i class="fas fa-search absolute left-3 top-1/2 -translate-y-1/2 text-slate-500 text-xs"></i>
+        </div>
+      </div>
+
+      <!-- Product count + sort -->
+      <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 mb-6">
+        <p id="result-count" class="text-sm text-slate-500"></p>
+        <select id="sort" class="px-3 py-2 rounded-lg bg-white/5 border border-white/10 text-sm text-slate-300 focus:outline-none focus:ring-1 focus:ring-sky-500">
+          <option value="relevance">Pertinence</option>
+          <option value="price-asc">Prix croissant</option>
+          <option value="price-desc">Prix décroissant</option>
+          <option value="name">Nom A-Z</option>
+          <option value="stock">Stock rapide d'abord</option>
+        </select>
+      </div>
+
+      <!-- Grid -->
+      <div id="grid" class="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5"></div>
+
+      <!-- Pagination -->
+      <div id="pagination" class="flex justify-center items-center gap-2 mt-10"></div>
+    </div>
+  </section>
+
+  <!-- ========== MODELES ========== -->
+  <section id="modeles" class="py-20 bg-[#080808]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-14">
+        <h2 class="text-3xl lg:text-4xl font-black mb-3">Modèles Compatibles</h2>
+        <p class="text-slate-500 max-w-xl mx-auto">Pièces d'origine garanties pour tous les camions Mercedes-Benz</p>
+      </div>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        <div class="card-lift glass rounded-2xl p-6 hover:border-sky-500/30 transition-colors">
+          <div class="flex items-center gap-3 mb-4"><div class="w-11 h-11 rounded-lg bg-sky-500/15 flex items-center justify-center"><i class="fas fa-truck text-sky-400"></i></div><div><h3 class="font-bold">Actros</h3><p class="text-xs text-slate-500">Longue distance</p></div></div>
+          <ul class="space-y-1.5 text-xs text-slate-400"><li class="flex gap-2"><i class="fas fa-check text-sky-400 mt-0.5"></i>Moteurs OM 470/471/473</li><li class="flex gap-2"><i class="fas fa-check text-sky-400 mt-0.5"></i>Boîtes PowerShift G280/G360</li><li class="flex gap-2"><i class="fas fa-check text-sky-400 mt-0.5"></i>MP4 / MP5 / MP6</li></ul>
+          <a href="#catalogue" onclick="filterByModel('actros')" class="inline-flex items-center gap-1 mt-4 text-sky-400 text-xs font-medium hover:text-sky-300 transition"><i class="fas fa-arrow-right text-[10px]"></i>Voir les pièces</a>
+        </div>
+        <div class="card-lift glass rounded-2xl p-6 hover:border-emerald-500/30 transition-colors">
+          <div class="flex items-center gap-3 mb-4"><div class="w-11 h-11 rounded-lg bg-emerald-500/15 flex items-center justify-center"><i class="fas fa-hard-hat text-emerald-400"></i></div><div><h3 class="font-bold">Arocs</h3><p class="text-xs text-slate-500">Chantier / BTP</p></div></div>
+          <ul class="space-y-1.5 text-xs text-slate-400"><li class="flex gap-2"><i class="fas fa-check text-emerald-400 mt-0.5"></i>Suspension renforcée</li><li class="flex gap-2"><i class="fas fa-check text-emerald-400 mt-0.5"></i>Protections sous-moteur</li><li class="flex gap-2"><i class="fas fa-check text-emerald-400 mt-0.5"></i>Pièces haute résistance</li></ul>
+          <a href="#catalogue" onclick="filterByModel('arocs')" class="inline-flex items-center gap-1 mt-4 text-emerald-400 text-xs font-medium hover:text-emerald-300 transition"><i class="fas fa-arrow-right text-[10px]"></i>Voir les pièces</a>
+        </div>
+        <div class="card-lift glass rounded-2xl p-6 hover:border-amber-500/30 transition-colors">
+          <div class="flex items-center gap-3 mb-4"><div class="w-11 h-11 rounded-lg bg-amber-500/15 flex items-center justify-center"><i class="fas fa-truck-pickup text-amber-400"></i></div><div><h3 class="font-bold">Atego</h3><p class="text-xs text-slate-500">Distribution urbaine</p></div></div>
+          <ul class="space-y-1.5 text-xs text-slate-400"><li class="flex gap-2"><i class="fas fa-check text-amber-400 mt-0.5"></i>Moteurs OM 934/936</li><li class="flex gap-2"><i class="fas fa-check text-amber-400 mt-0.5"></i>Électrique et carrosserie</li><li class="flex gap-2"><i class="fas fa-check text-amber-400 mt-0.5"></i>Moyen tonnage</li></ul>
+          <a href="#catalogue" onclick="filterByModel('atego')" class="inline-flex items-center gap-1 mt-4 text-amber-400 text-xs font-medium hover:text-amber-300 transition"><i class="fas fa-arrow-right text-[10px]"></i>Voir les pièces</a>
+        </div>
+        <div class="card-lift glass rounded-2xl p-6 hover:border-violet-500/30 transition-colors">
+          <div class="flex items-center gap-3 mb-4"><div class="w-11 h-11 rounded-lg bg-violet-500/15 flex items-center justify-center"><i class="fas fa-mountain text-violet-400"></i></div><div><h3 class="font-bold">Unimog</h3><p class="text-xs text-slate-500">Tout-terrain</p></div></div>
+          <ul class="space-y-1.5 text-xs text-slate-400"><li class="flex gap-2"><i class="fas fa-check text-violet-400 mt-0.5"></i>Portiques et essieux</li><li class="flex gap-2"><i class="fas fa-check text-violet-400 mt-0.5"></i>Pneumatiques spéciaux</li><li class="flex gap-2"><i class="fas fa-check text-violet-400 mt-0.5"></i>Prise de force</li></ul>
+          <a href="#catalogue" onclick="filterByModel('unimog')" class="inline-flex items-center gap-1 mt-4 text-violet-400 text-xs font-medium hover:text-violet-300 transition"><i class="fas fa-arrow-right text-[10px]"></i>Voir les pièces</a>
+        </div>
+        <div class="card-lift glass rounded-2xl p-6 hover:border-pink-500/30 transition-colors">
+          <div class="flex items-center gap-3 mb-4"><div class="w-11 h-11 rounded-lg bg-pink-500/15 flex items-center justify-center"><i class="fas fa-road text-pink-400"></i></div><div><h3 class="font-bold">Axor</h3><p class="text-xs text-slate-500">Transport régional</p></div></div>
+          <ul class="space-y-1.5 text-xs text-slate-400"><li class="flex gap-2"><i class="fas fa-check text-pink-400 mt-0.5"></i>Moteur OM 457</li><li class="flex gap-2"><i class="fas fa-check text-pink-400 mt-0.5"></i>Essieux porteurs</li><li class="flex gap-2"><i class="fas fa-check text-pink-400 mt-0.5"></i>Cabine basculante</li></ul>
+          <a href="#catalogue" onclick="filterByModel('axor')" class="inline-flex items-center gap-1 mt-4 text-pink-400 text-xs font-medium hover:text-pink-300 transition"><i class="fas fa-arrow-right text-[10px]"></i>Voir les pièces</a>
+        </div>
+        <div class="glass rounded-2xl p-6 border border-dashed border-white/10 flex flex-col items-center justify-center text-center">
+          <i class="fas fa-question-circle text-2xl text-slate-600 mb-3"></i>
+          <h4 class="font-bold text-sm mb-1">Autre modèle ?</h4>
+          <p class="text-xs text-slate-500 mb-3">Nous trouvons toutes les pièces</p>
+          <a href="https://wa.me/237698976457" target="_blank" class="inline-flex items-center gap-1.5 px-4 py-2 bg-green-500 hover:bg-green-600 text-white text-xs font-medium rounded-lg transition"><i class="fab fa-whatsapp"></i>Nous contacter</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== CONTACT ========== -->
+  <section id="contact" class="py-20 bg-[#050505]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-2 gap-12">
+        <div class="space-y-7">
+          <div><h2 class="text-3xl lg:text-4xl font-black mb-3">Prêt à commander ?</h2><p class="text-slate-400">Notre équipe vous aide à identifier les pièces exactes pour votre camion.</p></div>
+          <div class="space-y-3">
+            <div class="flex items-start gap-4 p-4 glass rounded-xl"><div class="w-11 h-11 rounded-lg bg-green-500/15 flex items-center justify-center flex-shrink-0"><i class="fab fa-whatsapp text-green-400 text-xl"></i></div><div><h4 class="font-semibold text-sm mb-0.5">WhatsApp Direct</h4><p class="text-xs text-slate-500">Réponse sous 15 min, 7j/7</p><a href="https://wa.me/237698976457" target="_blank" class="text-green-400 text-xs font-medium hover:text-green-300">+237 6 98 97 64 57</a></div></div>
+            <div class="flex items-start gap-4 p-4 glass rounded-xl"><div class="w-11 h-11 rounded-lg bg-sky-500/15 flex items-center justify-center flex-shrink-0"><i class="fas fa-plane text-sky-400 text-lg"></i></div><div><h4 class="font-semibold text-sm mb-0.5">Expédition Dubaï</h4><p class="text-xs text-slate-500">Partenaires logistiques fiables</p><span class="text-sky-400 text-xs font-medium"><i class="fas fa-clock mr-1"></i>48h stock physique</span></div></div>
+            <div class="flex items-start gap-4 p-4 glass rounded-xl"><div class="w-11 h-11 rounded-lg bg-amber-500/15 flex items-center justify-center flex-shrink-0"><i class="fas fa-file-invoice text-amber-400 text-lg"></i></div><div><h4 class="font-semibold text-sm mb-0.5">Devis Personnalisé</h4><p class="text-xs text-slate-500">Commandes volumineuses ou pièces rares</p><span class="text-amber-400 text-xs font-medium">Demander un devis</span></div></div>
+          </div>
+        </div>
+        <div class="rounded-2xl p-6 lg:p-8 border border-white/10 bg-gradient-to-br from-[#111] to-[#0a0a0a]">
+          <h3 class="text-xl font-bold mb-5">Demande Rapide de Pièce</h3>
+          <form id="quick-form" class="space-y-4">
+            <div><label class="block text-xs font-medium text-slate-400 mb-1.5">Modèle de camion *</label><select required class="w-full px-4 py-2.5 rounded-xl bg-white/5 border border-white/10 text-sm text-white focus:outline-none focus:ring-1 focus:ring-sky-500"><option value="" class="text-black">Sélectionner</option><option class="text-black">Actros</option><option class="text-black">Arocs</option><option class="text-black">Atego</option><option class="text-black">Unimog</option><option class="text-black">Axor</option><option class="text-black">Autre</option></select></div>
+            <div><label class="block text-xs font-medium text-slate-400 mb-1.5">Référence ou description *</label><textarea required rows="3" placeholder="Ex: Filtre à huile OM 471, Réf: A0001801209..." class="w-full px-4 py-2.5 rounded-xl bg-white/5 border border-white/10 text-sm text-white placeholder-slate-600 focus:outline-none focus:ring-1 focus:ring-sky-500 resize-none"></textarea></div>
+            <div class="grid grid-cols-2 gap-3">
+              <div><label class="block text-xs font-medium text-slate-400 mb-1.5">Quantité</label><input type="number" min="1" value="1" class="w-full px-4 py-2.5 rounded-xl bg-white/5 border border-white/10 text-sm text-white focus:outline-none focus:ring-1 focus:ring-sky-500"></div>
+              <div><label class="block text-xs font-medium text-slate-400 mb-1.5">Livraison</label><select class="w-full px-4 py-2.5 rounded-xl bg-white/5 border border-white/10 text-sm text-white focus:outline-none focus:ring-1 focus:ring-sky-500"><option class="text-black">Stock rapide (48h)</option><option class="text-black">Commande spéciale</option><option class="text-black">À déterminer</option></select></div>
+            </div>
+            <div><label class="block text-xs font-medium text-slate-400 mb-1.5">Numéro WhatsApp *</label><input type="tel" required placeholder="+237 6 XX XX XX XX" class="w-full px-4 py-2.5 rounded-xl bg-white/5 border border-white/10 text-sm text-white placeholder-slate-600 focus:outline-none focus:ring-1 focus:ring-sky-500"></div>
+            <button type="submit" class="w-full py-3 bg-green-500 hover:bg-green-600 text-white font-semibold rounded-xl transition flex items-center justify-center gap-2 text-sm"><i class="fab fa-whatsapp"></i>Envoyer via WhatsApp</button>
+            <p class="text-[10px] text-slate-600 text-center"><i class="fas fa-lock mr-1"></i>Données sécurisées, jamais partagées.</p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== FOOTER ========== -->
+  <footer class="bg-black border-t border-white/5 pt-14 pb-6">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8 mb-10">
+        <div class="lg:col-span-2">
+          <div class="flex items-center gap-3 mb-3"><div class="w-9 h-9 rounded-full bg-gradient-to-br from-slate-400 to-slate-600 flex items-center justify-center"><i class="fas fa-truck-monster text-black text-sm"></i></div><div><div class="font-bold">JOEL IMPORT</div><div class="text-[10px] text-slate-500">Pièces Mercedes-Benz Camions</div></div></div>
+          <p class="text-sm text-slate-500 max-w-sm mb-4">Spécialiste des pièces détachées Mercedes-Benz pour camions. Stock physique à Dubaï, livraison rapide au Cameroun.</p>
+          <div class="flex gap-2"><a href="https://wa.me/237698976457" target="_blank" class="px-4 py-2 bg-green-500/15 hover:bg-green-500/25 text-green-400 rounded-lg text-xs font-medium transition flex items-center gap-1.5"><i class="fab fa-whatsapp"></i>WhatsApp</a><a href="tel:+237698976457" class="px-4 py-2 bg-white/5 hover:bg-white/10 rounded-lg text-xs font-medium transition flex items-center gap-1.5"><i class="fas fa-phone"></i>Appeler</a></div>
+        </div>
+        <div><h4 class="font-bold text-sm mb-3">Navigation</h4><ul class="space-y-2 text-sm text-slate-500"><li><a href="#catalogue" class="hover:text-white transition">Catalogue</a></li><li><a href="#modeles" class="hover:text-white transition">Modèles</a></li><li><a href="#livraison" class="hover:text-white transition">Livraison</a></li><li><a href="#contact" class="hover:text-white transition">Contact</a></li></ul></div>
+        <div><h4 class="font-bold text-sm mb-3">Contact</h4><ul class="space-y-2 text-sm text-slate-500"><li class="flex gap-2"><i class="fas fa-phone mt-0.5 text-xs"></i>+237 6 98 97 64 57</li><li class="flex gap-2"><i class="fab fa-whatsapp mt-0.5 text-xs"></i>24/7</li><li class="flex gap-2"><i class="fas fa-plane mt-0.5 text-xs"></i>Depuis Dubaï</li></ul></div>
+      </div>
+      <div class="pt-6 border-t border-white/5 flex flex-col sm:flex-row justify-between items-center gap-3 text-xs text-slate-600">&copy; 2026 Joel Import. Tous droits réservés.<span class="flex items-center gap-3"><span class="flex items-center gap-1"><i class="fas fa-shield-alt"></i>Paiement sécurisé</span><span class="flex items-center gap-1"><i class="fas fa-undo"></i>Garantie</span></span></div>
+    </div>
+  </footer>
+
+  <!-- ========== FLOATING WA ========== -->
+  <a href="https://wa.me/237698976457?text=Bonjour%20Joel%20Import%2C%20je%20souhaite%20des%20infos%20sur%20vos%20pi%C3%A8ces%20Mercedes." target="_blank" class="wa-float fixed bottom-5 right-5 z-40 w-14 h-14 bg-green-500 hover:bg-green-600 text-white rounded-full flex items-center justify-center transition-all"><i class="fab fa-whatsapp text-2xl"></i></a>
+
+  <!-- ========== CART MODAL ========== -->
+  <div id="cart-modal" class="fixed inset-0 z-50 hidden"><div id="cart-ov" class="absolute inset-0 bg-black/60 backdrop-blur-sm"></div><div class="absolute right-0 top-0 h-full w-full max-w-md bg-[#0e0e0e] border-l border-white/10 shadow-2xl flex flex-col animate-slide-up"><div class="p-5 border-b border-white/10 flex items-center justify-between"><h3 class="text-lg font-bold">Panier</h3><button id="close-cart" class="p-2 hover:bg-white/5 rounded-lg transition"><i class="fas fa-times text-slate-400"></i></button></div><div id="cart-items" class="flex-1 overflow-y-auto p-5 space-y-3"></div><div id="cart-footer" class="p-5 border-t border-white/10 hidden"><div class="flex justify-between mb-4"><span class="text-slate-400 text-sm">Total</span><span id="cart-total" class="text-xl font-bold">0 FCFA</span></div><button id="checkout" class="w-full py-3 bg-green-500 hover:bg-green-600 text-white font-semibold rounded-xl transition flex items-center justify-center gap-2 text-sm"><i class="fab fa-whatsapp"></i>Commander via WhatsApp</button><p class="text-[10px] text-slate-600 text-center mt-2">Commande envoyée directement sur WhatsApp</p></div></div></div>
+
+  <!-- ========== PRODUCT MODAL ========== -->
+  <div id="pmodal" class="fixed inset-0 z-50 hidden"><div id="pmodal-ov" class="absolute inset-0 bg-black/60 backdrop-blur-sm"></div><div class="absolute inset-3 sm:inset-6 md:inset-auto md:top-1/2 md:left-1/2 md:-translate-x-1/2 md:-translate-y-1/2 md:max-w-2xl md:w-full bg-[#0e0e0e] rounded-2xl border border-white/10 shadow-2xl overflow-y-auto max-h-[90vh] animate-slide-up"><button id="close-pmodal" class="absolute top-4 right-4 z-10 p-2 bg-white/10 hover:bg-white/20 rounded-full transition"><i class="fas fa-times text-white text-sm"></i></button><div id="pmodal-content" class="p-6"></div></div></div>
+
+  <!-- ========== TOAST ========== -->
+  <div id="toast" class="fixed bottom-20 left-1/2 -translate-x-1/2 z-50 hidden"><div class="bg-white text-black px-5 py-2.5 rounded-xl shadow-2xl flex items-center gap-2 text-sm font-medium animate-slide-up"><i class="fas fa-check-circle text-green-500"></i><span id="toast-msg"></span></div></div>
+
+<script>
+// ╔══════════════════════════════════════════════════════════════╗
+// ║  CONFIGURATION IMAGES                                       ║
+// ║                                                            ║
+// ║  Pour utiliser VOS propres images :                        ║
+// ║  1. Mettez USE_REAL_IMAGES = true                           ║
+// ║  2. Créez un dossier "pieces/" à côté de ce fichier HTML   ║
+// ║  3. Organisez les sous-dossiers : pieces/filtres/,          ║
+// ║     pieces/freinage/, pieces/moteur/, etc.                  ║
+// ║  4. Nommez chaque image comme indiqué dans "img" ci-dessous ║
+// ║     Exemple : pieces/filtres/filtre-huile-om471.webp        ║
+// ║  5. Formats acceptés : .webp, .jpg, .png                   ║
+// ╚══════════════════════════════════════════════════════════════╝
+const USE_REAL_IMAGES = false;
+const IMG_EXT = '.webp'; // Changez en .jpg ou .png si besoin
+const PER_PAGE = 12;
+
+// Couleurs par catégorie pour les placeholders
+const CAT_COLORS = {
+  filtres: '0ea5e9', freinage: 'ef4444', moteur: 'f59e0b',
+  suspension: '10b981', electricite: '8b5cf6', transmission: 'ec4899',
+  refroidissement: '06b6d4', carrosserie: '6366f1'
+};
+const CAT_LABELS = {
+  filtres: 'Filtres', freinage: 'Freinage', moteur: 'Moteur',
+  suspension: 'Suspension', electricite: 'Électricité', transmission: 'Transmission',
+  refroidissement: 'Refroidissement', carrosserie: 'Carrosserie'
+};
+
+// ╔══════════════════════════════════════════════════════════════╗
+// ║  100 PRODUITS                                               ║
+// ║  name: Nom du produit                                       ║
+// ║  cat: Catégorie (filtres/freinage/moteur/...)               ║
+// ║  model: Modèle (actros/arocs/atego/unimog/axor)             ║
+// ║  price: Prix en FCFA                                        ║
+// ║  ref: Référence Mercedes-Benz                               ║
+// ║  stock: "fast" (48h) ou "drop" (dropshipping 7-15j)        ║
+// ║  desc: Description courte                                   ║
+// ║  img: Chemin de l'image (utilisé si USE_REAL_IMAGES=true)   ║
+// ╚══════════════════════════════════════════════════════════════╝
+const products = [
+  // ── FILTRES (12) ──
+  {name:"Filtre à huile OM 471",cat:"filtres",model:"actros",price:25000,ref:"A 000 180 12 09",stock:"fast",desc:"Filtre à huile d'origine pour moteur OM 471 Actros MP4/MP5.",img:"pieces/filtres/filtre-huile-om471.webp"},
+  {name:"Filtre à huile OM 457",cat:"filtres",model:"axor",price:22000,ref:"A 000 180 09 09",stock:"fast",desc:"Filtre à huile pour moteur OM 457 Axor, haute capacité.",img:"pieces/filtres/filtre-huile-om457.webp"},
+  {name:"Filtre à huile OM 936",cat:"filtres",model:"atego",price:18000,ref:"A 000 180 26 09",stock:"drop",desc:"Filtre à huile pour moteur OM 936 Atego, intervalle long.",img:"pieces/filtres/filtre-huile-om936.webp"},
+  {name:"Filtre à carburant OM 471",cat:"filtres",model:"actros",price:15000,ref:"A 000 477 46 09",stock:"fast",desc:"Filtre à carburant haute performance BlueTec OM 471.",img:"pieces/filtres/filtre-carburant-om471.webp"},
+  {name:"Filtre à carburant OM 470",cat:"filtres",model:"arocs",price:14500,ref:"A 000 477 47 09",stock:"drop",desc:"Filtre à carburant pour moteur OM 470 Arocs.",img:"pieces/filtres/filtre-carburant-om470.webp"},
+  {name:"Filtre à air Actros MP4",cat:"filtres",model:"actros",price:35000,ref:"A 000 094 95 24",stock:"fast",desc:"Filtre à air complet pour Actros MP4, flux optimal.",img:"pieces/filtres/filtre-air-actros-mp4.webp"},
+  {name:"Filtre à air Atego",cat:"filtres",model:"atego",price:28000,ref:"A 003 094 35 24",stock:"drop",desc:"Filtre à air pour Atego, protection moteur maximale.",img:"pieces/filtres/filtre-air-atego.webp"},
+  {name:"Filtre à air Arocs",cat:"filtres",model:"arocs",price:38000,ref:"A 000 094 96 24",stock:"fast",desc:"Filtre à air haute capacité pour Arocs chantier.",img:"pieces/filtres/filtre-air-arocs.webp"},
+  {name:"Filtre d'habitacle Actros",cat:"filtres",model:"actros",price:12000,ref:"A 002 830 19 19",stock:"drop",desc:"Filtre d'habitacle à charbon actif pour cabine Actros.",img:"pieces/filtres/filtre-habitacle-actros.webp"},
+  {name:"Filtre à huile de direction",cat:"filtres",model:"unimog",price:8500,ref:"A 001 180 09 09",stock:"drop",desc:"Filtre hydraulique pour direction assistée Unimog.",img:"pieces/filtres/filtre-huile-direction-unimog.webp"},
+  {name:"Filtre à liquide de frein",cat:"filtres",model:"axor",price:6000,ref:"A 001 430 10 18",stock:"fast",desc:"Filtre pour circuit de liquide de frein Axor.",img:"pieces/filtres/filtre-liquide-frein-axor.webp"},
+  {name:"Filtre déshydrateur climatisation",cat:"filtres",model:"actros",price:45000,ref:"A 000 830 03 84",stock:"drop",desc:"Filtre déshydrateur pour climatisation Actros, neuf.",img:"pieces/filtres/filtre-clim-actros.webp"},
+
+  // ── FREINAGE (13) ──
+  {name:"Plaquettes frein avant Actros",cat:"freinage",model:"actros",price:45000,ref:"A 004 420 88 20",stock:"fast",desc:"Jeu de plaquettes frein avant haute résistance Actros.",img:"pieces/freinage/plaquettes-avant-actros.webp"},
+  {name:"Plaquettes frein arrière Actros",cat:"freinage",model:"actros",price:42000,ref:"A 004 420 89 20",stock:"fast",desc:"Jeu de plaquettes frein arrière pour Actros MP4/MP5.",img:"pieces/freinage/plaquettes-arriere-actros.webp"},
+  {name:"Plaquettes frein Arocs",cat:"freinage",model:"arocs",price:48000,ref:"A 004 420 90 20",stock:"fast",desc:"Plaquettes frein renforcées pour conditions de chantier.",img:"pieces/freinage/plaquettes-arocs.webp"},
+  {name:"Disque de frein avant",cat:"freinage",model:"actros",price:85000,ref:"A 005 420 31 20",stock:"drop",desc:"Disque de frein avant ventilé pour essieu Actros.",img:"pieces/freinage/disque-avant-actros.webp"},
+  {name:"Disque de frein arrière",cat:"freinage",model:"actros",price:78000,ref:"A 005 420 32 20",stock:"drop",desc:"Disque de frein arrière ventilé pour Actros.",img:"pieces/freinage/disque-arriere-actros.webp"},
+  {name:"Étrier de frein avant",cat:"freinage",model:"arocs",price:120000,ref:"A 006 420 50 07",stock:"drop",desc:"Étrier de frein avant complet pour Arocs.",img:"pieces/freinage/etrier-avant-arocs.webp"},
+  {name:"Étrier de frein arrière",cat:"freinage",model:"actros",price:115000,ref:"A 006 420 51 07",stock:"fast",desc:"Étrier de frein arrière complet pour Actros.",img:"pieces/freinage/etrier-arriere-actros.webp"},
+  {name:"Flexible de frein Atego",cat:"freinage",model:"atego",price:8500,ref:"A 001 430 14 33",stock:"fast",desc:"Flexible de frein pour essieu Atego, paire.",img:"pieces/freinage/flexible-atego.webp"},
+  {name:"Correcteur de freinage Axor",cat:"freinage",model:"axor",price:35000,ref:"A 002 430 60 03",stock:"drop",desc:"Correcteur de freinage automatique pour Axor.",img:"pieces/freinage/correcteur-axor.webp"},
+  {name:"Capteur d'usure plaquettes",cat:"freinage",model:"actros",price:12000,ref:"A 006 542 03 18",stock:"fast",desc:"Capteur d'usure de plaquettes pour Actros Telligent.",img:"pieces/freinage/capteur-usure-actros.webp"},
+  {name:"Réservoir de frein Unimog",cat:"freinage",model:"unimog",price:25000,ref:"A 001 430 05 53",stock:"drop",desc:"Réservoir de liquide de frein pour Unimog U400/U500.",img:"pieces/freinage/reservoir-unimog.webp"},
+  {name:"Garniture frein tambour Atego",cat:"freinage",model:"atego",price:32000,ref:"A 003 420 15 07",stock:"drop",desc:"Garniture de frein tambour pour essieu arrière Atego.",img:"pieces/freinage/garniture-tambour-atego.webp"},
+  {name:"Bloc ABS Actros",cat:"freinage",model:"actros",price:180000,ref:"A 005 445 73 03",stock:"drop",desc:"Module ABS complet pour système de freinage Actros.",img:"pieces/freinage/bloc-abs-actros.webp"},
+
+  // ── MOTEUR (14) ──
+  {name:"Courroie d'accessoires OM 471",cat:"moteur",model:"actros",price:18000,ref:"A 001 997 94 92",stock:"fast",desc:"Courroie poly-V pour accessoires moteur OM 471.",img:"pieces/moteur/courroie-accessoires-om471.webp"},
+  {name:"Courroie d'accessoires OM 934",cat:"moteur",model:"atego",price:15000,ref:"A 001 997 91 92",stock:"drop",desc:"Courroie poly-V pour moteur OM 934 Atego.",img:"pieces/moteur/courroie-om934.webp"},
+  {name:"Kit distribution OM 471",cat:"moteur",model:"actros",price:95000,ref:"A 005 997 23 41",stock:"fast",desc:"Kit complet : courroie, tendeur, galets pour OM 471.",img:"pieces/moteur/kit-distribution-om471.webp"},
+  {name:"Kit distribution OM 457",cat:"moteur",model:"axor",price:85000,ref:"A 005 997 21 41",stock:"drop",desc:"Kit distribution complet pour moteur OM 457 Axor.",img:"pieces/moteur/kit-distribution-om457.webp"},
+  {name:"Pompe à eau OM 471",cat:"moteur",model:"actros",price:55000,ref:"A 004 200 31 15",stock:"fast",desc:"Pompe à eau d'origine pour circuit refroidissement OM 471.",img:"pieces/moteur/pompe-eau-om471.webp"},
+  {name:"Pompe à eau OM 936",cat:"moteur",model:"atego",price:42000,ref:"A 004 200 29 15",stock:"drop",desc:"Pompe à eau pour moteur OM 936 Atego.",img:"pieces/moteur/pompe-eau-om936.webp"},
+  {name:"Pompe à injection OM 471",cat:"moteur",model:"actros",price:350000,ref:"A 000 070 22 86",stock:"drop",desc:"Pompe à injection haute pression pour OM 471 X-Pulse.",img:"pieces/moteur/pompe-injection-om471.webp"},
+  {name:"Injecteur OM 471",cat:"moteur",model:"actros",price:85000,ref:"A 000 070 23 86",stock:"fast",desc:"Injecteur piézo-électrique pour moteur OM 471 BlueTec.",img:"pieces/moteur/injecteur-om471.webp"},
+  {name:"Turbocompresseur OM 471",cat:"moteur",model:"actros",price:450000,ref:"A 000 096 55 00",stock:"drop",desc:"Turbocompresseur Garrett/BorgWarner pour OM 471.",img:"pieces/moteur/turbo-om471.webp"},
+  {name:"Joint de culasse OM 457",cat:"moteur",model:"axor",price:75000,ref:"A 005 016 10 98",stock:"fast",desc:"Joint de culasse d'origine pour moteur OM 457.",img:"pieces/moteur/joint-culasse-om457.webp"},
+  {name:"Joint de culasse OM 936",cat:"moteur",model:"atego",price:65000,ref:"A 005 016 08 98",stock:"drop",desc:"Joint de culasse pour moteur OM 936 Atego.",img:"pieces/moteur/joint-culasse-om936.webp"},
+  {name:"Capteur pression turbo",cat:"moteur",model:"actros",price:65000,ref:"A 006 153 37 28",stock:"fast",desc:"Capteur pression suralimentation BlueTec Actros.",img:"pieces/moteur/capteur-pression-turbo.webp"},
+  {name:"Capteur température liquide",cat:"moteur",model:"arocs",price:18000,ref:"A 006 153 03 28",stock:"fast",desc:"Capteur de température liquide refroidissement Arocs.",img:"pieces/moteur/capteur-temp-liquide-arocs.webp"},
+  {name:"Démarreur OM 471",cat:"moteur",model:"actros",price:95000,ref:"A 002 540 65 66",stock:"fast",desc:"Démarreur 24V pour moteur OM 471 Actros.",img:"pieces/moteur/demarreur-om471.webp"},
+
+  // ── SUSPENSION & DIRECTION (13) ──
+  {name:"Amortisseur avant Actros",cat:"suspension",model:"actros",price:55000,ref:"A 002 330 52 31",stock:"fast",desc:"Amortisseur hydraulique pour essieu avant Actros.",img:"pieces/suspension/amortisseur-avant-actros.webp"},
+  {name:"Amortisseur arrière Actros",cat:"suspension",model:"actros",price:58000,ref:"A 002 330 53 31",stock:"fast",desc:"Amortisseur hydraulique pour essieu arrière Actros.",img:"pieces/suspension/amortisseur-arriere-actros.webp"},
+  {name:"Amortisseur cabine Actros",cat:"suspension",model:"actros",price:35000,ref:"A 002 990 45 17",stock:"drop",desc:"Amortisseur de suspension cabine Actros MP5.",img:"pieces/suspension/amortisseur-cabine-actros.webp"},
+  {name:"Amortisseur cabine Unimog",cat:"suspension",model:"unimog",price:85000,ref:"A 002 990 47 17",stock:"fast",desc:"Amortisseur cabine haute capacité pour Unimog.",img:"pieces/suspension/amortisseur-cabine-unimog.webp"},
+  {name:"Ressort à lames avant Axor",cat:"suspension",model:"axor",price:120000,ref:"A 003 330 07 33",stock:"drop",desc:"Ressort à lames pour essieu avant Axor.",img:"pieces/suspension/ressort-avant-axor.webp"},
+  {name:"Ressort à lames arrière Axor",cat:"suspension",model:"axor",price:135000,ref:"A 003 330 08 33",stock:"drop",desc:"Ressort à lames multi-feuilles pour essieu arrière.",img:"pieces/suspension/ressort-arriere-axor.webp"},
+  {name:"Rotule de direction Atego",cat:"suspension",model:"atego",price:15000,ref:"A 001 330 46 07",stock:"fast",desc:"Rotule de direction pour essieu avant Atego.",img:"pieces/suspension/rotule-direction-atego.webp"},
+  {name:"Biellette de direction Actros",cat:"suspension",model:"actros",price:22000,ref:"A 001 330 47 07",stock:"fast",desc:"Biellette de direction pour train avant Actros.",img:"pieces/suspension/biellette-direction-actros.webp"},
+  {name:"Crémaillère de direction Atego",cat:"suspension",model:"atego",price:180000,ref:"A 001 460 12 03",stock:"drop",desc:"Crémaillère de direction complète pour Atego.",img:"pieces/suspension/cremaillere-atego.webp"},
+  {name:"Silentbloc bras suspendu",cat:"suspension",model:"arocs",price:8500,ref:"A 001 330 60 33",stock:"fast",desc:"Silentbloc pour bras de suspension Arocs.",img:"pieces/suspension/silentbloc-arocs.webp"},
+  {name:"Butée de suspension Unimog",cat:"suspension",model:"unimog",price:25000,ref:"A 001 330 55 28",stock:"drop",desc:"Butée de suspension pour portique Unimog.",img:"pieces/suspension/butee-unimog.webp"},
+  {name:"Barre stabilisatrice Actros",cat:"suspension",model:"actros",price:45000,ref:"A 002 330 60 33",stock:"fast",desc:"Barre stabilisatrice pour essieu avant Actros.",img:"pieces/suspension/barre-stabilisatrice-actros.webp"},
+  {name:"Soufflet de direction Atego",cat:"suspension",model:"atego",price:12000,ref:"A 001 460 15 18",stock:"drop",desc:"Soufflet de protection pour colonne de direction.",img:"pieces/suspension/soufflet-direction-atego.webp"},
+
+  // ── ÉLECTRICITÉ & ÉCLAIRAGE (13) ──
+  {name:"Alternateur OM 471",cat:"electricite",model:"actros",price:120000,ref:"A 003 154 32 06",stock:"fast",desc:"Alternateur 28V 80A pour moteur OM 471 Actros.",img:"pieces/electricite/alternateur-om471.webp"},
+  {name:"Alternateur OM 936",cat:"electricite",model:"atego",price:95000,ref:"A 003 154 28 06",stock:"drop",desc:"Alternateur 28V 55A pour moteur OM 936 Atego.",img:"pieces/electricite/alternateur-om936.webp"},
+  {name:"Démarreur OM 457",cat:"electricite",model:"axor",price:85000,ref:"A 002 540 60 66",stock:"fast",desc:"Démarreur 24V 7kW pour moteur OM 457 Axor.",img:"pieces/electricite/demarreur-om457.webp"},
+  {name:"Batterie 24V 220Ah",cat:"electricite",model:"actros",price:185000,ref:"A 001 540 06 01",stock:"fast",desc:"Batterie 24V 220Ah pour système de démarrage.",img:"pieces/electricite/batterie-24v.webp"},
+  {name:"Phare avant gauche Actros",cat:"electricite",model:"actros",price:95000,ref:"A 000 820 01 96",stock:"drop",desc:"Phare avant gauche LED/Halogène pour Actros MP5.",img:"pieces/electricite/phare-gauche-actros.webp"},
+  {name:"Phare avant droit Actros",cat:"electricite",model:"actros",price:95000,ref:"A 000 820 02 96",stock:"drop",desc:"Phare avant droit LED/Halogène pour Actros MP5.",img:"pieces/electricite/phare-droit-actros.webp"},
+  {name:"Feu arrière gauche Atego",cat:"electricite",model:"atego",price:35000,ref:"A 003 820 07 16",stock:"fast",desc:"Feu arrière gauche complet pour Atego.",img:"pieces/electricite/feu-arriere-gauche-atego.webp"},
+  {name:"Feu arrière droit Atego",cat:"electricite",model:"atego",price:35000,ref:"A 003 820 08 16",stock:"fast",desc:"Feu arrière droit complet pour Atego.",img:"pieces/electricite/feu-arriere-droit-atego.webp"},
+  {name:"Éclairage plafonnier cabine",cat:"electricite",model:"actros",price:15000,ref:"A 002 821 00 64",stock:"fast",desc:"Plafonnier LED pour cabine Actros.",img:"pieces/electricite/plafonnier-actros.webp"},
+  {name:"Relais principal Arocs",cat:"electricite",model:"arocs",price:8000,ref:"A 002 542 60 10",stock:"drop",desc:"Relais principal 24V pour boîte à fusibles Arocs.",img:"pieces/electricite/relais-arocs.webp"},
+  {name:"Calculateur moteur OM 471",cat:"electricite",model:"actros",price:450000,ref:"A 000 153 57 89",stock:"drop",desc:"ECU moteur pour système BlueTec OM 471.",img:"pieces/electricite/calculateur-moteur-om471.webp"},
+  {name:"Capteur ABS roue Actros",cat:"electricite",model:"actros",price:22000,ref:"A 005 542 03 18",stock:"fast",desc:"Capteur ABS pour roue avant/arrière Actros.",img:"pieces/electricite/capteur-abs-actros.webp"},
+  {name:"Combiné tableau de bord",cat:"electricite",model:"actros",price:250000,ref:"A 000 821 05 86",stock:"drop",desc:"Combiné instrument complet pour Actros MP5.",img:"pieces/electricite/combiné-actros.webp"},
+
+  // ── TRANSMISSION & EMBRAYAGE (12) ──
+  {name:"Kit embrayage OM 471",cat:"transmission",model:"actros",price:185000,ref:"A 002 250 73 30",stock:"fast",desc:"Kit embrayage complet pour moteur OM 471 Actros.",img:"pieces/transmission/kit-embrayage-om471.webp"},
+  {name:"Kit embrayage OM 457",cat:"transmission",model:"axor",price:165000,ref:"A 002 250 70 30",stock:"drop",desc:"Kit embrayage complet pour moteur OM 457 Axor.",img:"pieces/transmission/kit-embrayage-om457.webp"},
+  {name:"Kit embrayage OM 936",cat:"transmission",model:"atego",price:145000,ref:"A 002 250 65 30",stock:"fast",desc:"Kit embrayage pour moteur OM 936 Atego.",img:"pieces/transmission/kit-embrayage-om936.webp"},
+  {name:"Volant moteur OM 471",cat:"transmission",model:"actros",price:120000,ref:"A 002 250 45 40",stock:"drop",desc:"Volant moteur bi-masse pour OM 471.",img:"pieces/transmission/volant-moteur-om471.webp"},
+  {name:"Butée d'embrayage Arocs",cat:"transmission",model:"arocs",price:25000,ref:"A 002 250 20 10",stock:"fast",desc:"Butée d'embrayage hydraulique pour Arocs.",img:"pieces/transmission/butee-embrayage-arocs.webp"},
+  {name:"Arbre de transmission Actros",cat:"transmission",model:"actros",price:195000,ref:"A 002 350 30 73",stock:"drop",desc:"Arbre de transmission principal pour Actros.",img:"pieces/transmission/arbre-transmission-actros.webp"},
+  {name:"Cardan arrière Axor",cat:"transmission",model:"axor",price:155000,ref:"A 002 350 28 73",stock:"fast",desc:"Arbre de transmission arrière pour Axor.",img:"pieces/transmission/cardan-arriere-axor.webp"},
+  {name:"Joint cardan",cat:"transmission",model:"atego",price:12000,ref:"A 002 350 05 87",stock:"fast",desc:"Joint de cardan pour arbre de transmission Atego.",img:"pieces/transmission/joint-cardan-atego.webp"},
+  {name:"Boîte PowerShift G280",cat:"transmission",model:"actros",price:1500000,ref:"A 003 260 15 00",stock:"drop",desc:"Boîte de vitesses automatique PowerShift G280.",img:"pieces/transmission/boite-powershift-g280.webp"},
+  {name:"Sélecteur de vitesses",cat:"transmission",model:"actros",price:45000,ref:"A 002 540 90 62",stock:"fast",desc:"Levier sélecteur de vitesses pour Actros.",img:"pieces/transmission/selecteur-vitesses-actros.webp"},
+  {name:"Capteur vitesse boîte",cat:"transmission",model:"arocs",price:18000,ref:"A 006 542 08 28",stock:"fast",desc:"Capteur de vitesse pour boîte PowerShift Arocs.",img:"pieces/transmission/capteur-vitesse-boite-arocs.webp"},
+  {name:"Pignon d'arbre Unimog",cat:"transmission",model:"unimog",price:75000,ref:"A 002 260 30 40",stock:"drop",desc:"Pignon d'arbre de transmission pour Unimog U400.",img:"pieces/transmission/pignon-arbre-unimog.webp"},
+
+  // ── REFROIDISSEMENT (12) ──
+  {name:"Radiateur moteur OM 471",cat:"refroidissement",model:"actros",price:120000,ref:"A 003 500 78 03",stock:"fast",desc:"Radiateur aluminium haute performance pour OM 471.",img:"pieces/refroidissement/radiateur-om471.webp"},
+  {name:"Radiateur moteur OM 457",cat:"refroidissement",model:"axor",price:105000,ref:"A 003 500 75 03",stock:"drop",desc:"Radiateur aluminium pour moteur OM 457 Axor.",img:"pieces/refroidissement/radiateur-om457.webp"},
+  {name:"Radiateur climatisation",cat:"refroidissement",model:"actros",price:85000,ref:"A 003 500 80 03",stock:"fast",desc:"Radiateur de climatisation pour cabine Actros.",img:"pieces/refroidissement/radiateur-clim-actros.webp"},
+  {name:"Ventilateur moteur OM 471",cat:"refroidissement",model:"actros",price:65000,ref:"A 003 500 55 09",stock:"drop",desc:"Ventilateur de refroidissement électrique pour OM 471.",img:"pieces/refroidissement/ventilateur-om471.webp"},
+  {name:"Thermostat OM 471",cat:"refroidissement",model:"actros",price:15000,ref:"A 002 500 07 48",stock:"fast",desc:"Thermostat avec boîtier pour moteur OM 471.",img:"pieces/refroidissement/thermostat-om471.webp"},
+  {name:"Thermostat OM 936",cat:"refroidissement",model:"atego",price:12000,ref:"A 002 500 05 48",stock:"drop",desc:"Thermostat pour moteur OM 936 Atego.",img:"pieces/refroidissement/thermostat-om936.webp"},
+  {name:"Durit radiateur supérieure",cat:"refroidissement",model:"actros",price:8500,ref:"A 003 500 20 74",stock:"fast",desc:"Durit supérieure radiateur pour OM 471 Actros.",img:"pieces/refroidissement/durit-sup-actros.webp"},
+  {name:"Durit radiateur inférieure",cat:"refroidissement",model:"actros",price:8500,ref:"A 003 500 21 74",stock:"fast",desc:"Durit inférieure radiateur pour OM 471 Actros.",img:"pieces/refroidissement/durit-inf-actros.webp"},
+  {name:"Bocal liquide refroidissement",cat:"refroidissement",model:"atego",price:18000,ref:"A 002 500 15 53",stock:"fast",desc:"Bocal d'expansion pour circuit refroidissement.",img:"pieces/refroidissement/bocal-atego.webp"},
+  {name:"Pompe liquide refroidissement Arocs",cat:"refroidissement",model:"arocs",price:45000,ref:"A 004 200 33 15",stock:"drop",desc:"Pompe de circulation liquide refroidissement Arocs.",img:"pieces/refroidissement/pompe-liquide-arocs.webp"},
+  {name:"Radiateur huile OM 471",cat:"refroidissement",model:"actros",price:95000,ref:"A 003 500 82 03",stock:"drop",desc:"Radiateur de refroidissement d'huile pour OM 471.",img:"pieces/refroidissement/radiateur-huile-om471.webp"},
+  {name:"Sonde température Unimog",cat:"refroidissement",model:"unimog",price:12000,ref:"A 006 153 05 28",stock:"fast",desc:"Sonde de température liquide pour Unimog.",img:"pieces/refroidissement/sonde-temp-unimog.webp"},
+
+  // ── CARROSSERIE & CABINE (11) ──
+  {name:"Rétroviseur gauche électrique",cat:"carrosserie",model:"actros",price:75000,ref:"A 000 820 31 16",stock:"fast",desc:"Rétroviseur gauche avec dégivrage pour Actros.",img:"pieces/carrosserie/retroviseur-gauche-actros.webp"},
+  {name:"Rétroviseur droit électrique",cat:"carrosserie",model:"actros",price:75000,ref:"A 000 820 32 16",stock:"fast",desc:"Rétroviseur droit avec dégivrage pour Actros.",img:"pieces/carrosserie/retroviseur-droit-actros.webp"},
+  {name:"Pare-chocs avant Actros",cat:"carrosserie",model:"actros",price:185000,ref:"A 000 880 01 66",stock:"drop",desc:"Pare-chocs avant complet pour Actros MP5.",img:"pieces/carrosserie/pare-chocs-avant-actros.webp"},
+  {name:"Pare-chocs arrière Actros",cat:"carrosserie",model:"actros",price:165000,ref:"A 000 880 02 66",stock:"drop",desc:"Pare-chocs arrière avec déflecteur pour Actros.",img:"pieces/carrosserie/pare-chocs-arriere-actros.webp"},
+  {name:"Projecteur de travail Arocs",cat:"carrosserie",model:"arocs",price:25000,ref:"A 002 820 50 64",stock:"fast",desc:"Projecteur de travail halogène pour Arocs chantier.",img:"pieces/carrosserie/projecteur-travail-arocs.webp"},
+  {name:"Calandre avant Actros",cat:"carrosserie",model:"actros",price:95000,ref:"A 000 880 05 66",stock:"fast",desc:"Calandre avant avec étoile Mercedes pour Actros MP5.",img:"pieces/carrosserie/calandre-actros.webp"},
+  {name:"Feu de brouillard avant",cat:"carrosserie",model:"atego",price:18000,ref:"A 002 820 15 16",stock:"drop",desc:"Feu antibrouillard avant pour Atego.",img:"pieces/carrosserie/feu-brouillard-atego.webp"},
+  {name:"Marchepied gauche Actros",cat:"carrosserie",model:"actros",price:45000,ref:"A 000 880 10 66",stock:"fast",desc:"Marchepied aluminium avec antidérapant pour Actros.",img:"pieces/carrosserie/marchepied-gauche-actros.webp"},
+  {name:"Marchepied droit Actros",cat:"carrosserie",model:"actros",price:45000,ref:"A 000 880 11 66",stock:"fast",desc:"Marchepied aluminium avec antidérapant pour Actros.",img:"pieces/carrosserie/marchepied-droit-actros.webp"},
+  {name:"Balai d'essuie-glace Atego",cat:"carrosserie",model:"atego",price:8000,ref:"A 001 820 05 71",stock:"fast",desc:"Balai d'essuie-glace 750mm pour pare-brise Atego.",img:"pieces/carrosserie/balai-essuie-glace-atego.webp"},
+  {name:"Siège conducteur Actros",cat:"carrosserie",model:"actros",price:350000,ref:"A 000 880 50 86",stock:"drop",desc:"Siège pneumatique avec suspension pour Actros.",img:"pieces/carrosserie/siege-conducteur-actros.webp"}
+];
+
+// ═══════════════ STATE ═══════════════
+let cart = JSON.parse(localStorage.getItem('jiCart') || '[]');
+let curCat = 'all', curModel = 'all', curSearch = '', curPage = 1;
+
+// ═══════════════ DOM ═══════════════
+const $ = id => document.getElementById(id);
+const grid = $('grid'), pagination = $('pagination'), resultCount = $('result-count');
+const cartModal = $('cart-modal'), cartItems = $('cart-items'), cartTotal = $('cart-total'), cartFooter = $('cart-footer'), cartCount = $('cart-count');
+
+// ═══════════════ INIT ═══════════════
+document.addEventListener('DOMContentLoaded', () => {
+  render();
+  updateCartCount();
+  setupEvents();
+});
+
+// ═══════════════ EVENTS ═══════════════
+function setupEvents() {
+  // Cart
+  $('cart-btn').onclick = openCart;
+  $('close-cart').onclick = closeCart;
+  $('cart-ov').onclick = closeCart;
+  $('checkout').onclick = whatsappCheckout;
+
+  // Mobile menu
+  $('mob-btn').onclick = () => $('mob-menu').classList.toggle('hidden');
+
+  // Category filters
+  document.querySelectorAll('[data-cat]').forEach(b => b.onclick = e => {
+    document.querySelectorAll('[data-cat]').forEach(x => x.classList.remove('active'));
+    e.currentTarget.classList.add('active');
+    curCat = e.currentTarget.dataset.cat;
+    curPage = 1;
+    render();
+  });
+
+  // Model filters
+  document.querySelectorAll('[data-model]').forEach(b => b.onclick = e => {
+    document.querySelectorAll('[data-model]').forEach(x => x.classList.remove('active'));
+    e.currentTarget.classList.add('active');
+    curModel = e.currentTarget.dataset.model;
+    curPage = 1;
+    render();
+  });
+
+  // Search (catalogue + header + mobile)
+  ['search','hdr-search','mob-search'].forEach(id => {
+    const el = $(id);
+    if (el) el.oninput = e => {
+      curSearch = e.target.value.toLowerCase();
+      ['search','hdr-search','mob-search'].forEach(x => { if($(x)) $(x).value = e.target.value; });
+      curPage = 1;
+      render();
+    };
+  });
+
+  // Sort
+  $('sort').onchange = () => { curPage = 1; render(); };
+
+  // Product modal close
+  $('close-pmodal').onclick = closePModal;
+  $('pmodal-ov').onclick = closePModal;
+
+  // Quick form
+  $('quick-form').onsubmit = e => {
+    e.preventDefault();
+    const f = e.target;
+    const sel = f.querySelector('select').value;
+    const txt = f.querySelector('textarea').value;
+    const tel = f.querySelector('input[type=tel]').value;
+    window.open(`https://wa.me/237698976457?text=${encodeURIComponent(`Bonjour Joel Import,\n\nModèle : ${sel}\nPièce : ${txt}\nTéléphone : ${tel}\n\nMerci de me contacter.`)}`, '_blank');
+    toast('Redirection vers WhatsApp...');
+    f.reset();
+  };
+
+  // Escape key
+  document.onkeydown = e => { if(e.key==='Escape'){closeCart();closePModal();} };
+}
+
+// ═══════════════ FILTERING ═══════════════
+function getFiltered() {
+  let list = [...products];
+  if (curCat !== 'all') list = list.filter(p => p.cat === curCat);
+  if (curModel !== 'all') list = list.filter(p => p.model === curModel);
+  if (curSearch) list = list.filter(p => p.name.toLowerCase().includes(curSearch) || p.ref.toLowerCase().includes(curSearch) || p.desc.toLowerCase().includes(curSearch) || p.model.toLowerCase().includes(curSearch));
+  const s = $('sort').value;
+  if (s === 'price-asc') list.sort((a,b) => a.price - b.price);
+  else if (s === 'price-desc') list.sort((a,b) => b.price - a.price);
+  else if (s === 'name') list.sort((a,b) => a.name.localeCompare(b.name));
+  else if (s === 'stock') list.sort((a,b) => (a.stock==='fast'?0:1) - (b.stock==='fast'?0:1));
+  return list;
+}
+
+// ═══════════════ RENDER ═══════════════
+function render() {
+  const filtered = getFiltered();
+  const total = filtered.length;
+  const pages = Math.max(1, Math.ceil(total / PER_PAGE));
+  if (curPage > pages) curPage = pages;
+  const start = (curPage - 1) * PER_PAGE;
+  const pageItems = filtered.slice(start, start + PER_PAGE);
+
+  resultCount.textContent = total === 0
+    ? 'Aucun résultat'
+    : `Affichage ${start+1}-${Math.min(start+PER_PAGE, total)} sur ${total} pièce${total>1?'s':''}`;
+
+  if (total === 0) {
+    grid.innerHTML = `<div class="col-span-full text-center py-16"><i class="fas fa-search text-3xl text-slate-700 mb-4"></i><p class="text-slate-500">Aucune pièce trouvée</p><button onclick="resetFilters()" class="mt-4 px-5 py-2 bg-sky-500 hover:bg-sky-600 text-white rounded-lg text-sm font-medium transition">Réinitialiser</button></div>`;
+    pagination.innerHTML = '';
+    return;
+  }
+
+  grid.innerHTML = pageItems.map(p => {
+    const isFast = p.stock === 'fast';
+    const color = CAT_COLORS[p.cat] || '666';
+    const imgSrc = USE_REAL_IMAGES ? p.img : `https://placehold.co/400x300/${color}/ffffff?text=${encodeURIComponent(p.name.substring(0,18))}`;
+    return `
+    <div class="pcard card-lift rounded-2xl overflow-hidden border border-white/[.06] bg-[#111] group">
+      <div class="relative overflow-hidden">
+        <img src="${imgSrc}" alt="${p.name}" class="img-zoom w-full h-44 object-cover bg-[#1a1a1a]" loading="lazy" onerror="this.src='https://placehold.co/400x300/${color}/ffffff?text=Image'">
+        <span class="absolute top-2.5 right-2.5 ${isFast?'badge-fast':'badge-drop'} text-white px-2.5 py-1 rounded-full text-[10px] font-bold shadow flex items-center gap-1"><i class="fas fa-${isFast?'bolt':'globe'}"></i>${isFast?'48h':'7-15j'}</span>
+        <span class="absolute bottom-2.5 left-2.5 px-2 py-0.5 rounded text-[10px] font-medium bg-black/60 text-white/80 backdrop-blur-sm">${CAT_LABELS[p.cat]}</span>
+      </div>
+      <div class="p-4 space-y-2.5">
+        <div class="flex items-start justify-between gap-2">
+          <h3 class="font-bold text-sm text-white line-clamp-1 leading-snug">${p.name}</h3>
+          <span class="text-[10px] px-2 py-0.5 rounded bg-white/5 text-slate-400 font-medium uppercase flex-shrink-0">${p.model}</span>
+        </div>
+        <p class="text-xs text-slate-500 line-clamp-2">${p.desc}</p>
+        <div class="flex justify-between items-end">
+          <div>
+            <div class="text-[10px] text-slate-600 font-mono">${p.ref}</div>
+            <div class="font-bold text-base text-white mt-0.5">${p.price.toLocaleString()} <span class="text-xs font-normal text-slate-500">FCFA</span></div>
+          </div>
+          <button onclick="addToCart(${p.id})" class="p-2.5 rounded-xl bg-sky-500/15 hover:bg-sky-500 text-sky-400 hover:text-white transition text-sm" title="Ajouter au panier"><i class="fas fa-cart-plus"></i></button>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+
+  // Pagination
+  if (pages <= 1) { pagination.innerHTML = ''; return; }
+  let phtml = '';
+  phtml += `<button onclick="goPage(${curPage-1})" class="w-9 h-9 rounded-lg ${curPage===1?'bg-white/5 text-slate-600 cursor-not-allowed':'bg-white/5 hover:bg-white/10 text-slate-300'} flex items-center justify-center text-sm transition" ${curPage===1?'disabled':''}><i class="fas fa-chevron-left text-xs"></i></button>`;
+  const maxVisible = 5;
+  let startP = Math.max(1, curPage - Math.floor(maxVisible/2));
+  let endP = Math.min(pages, startP + maxVisible - 1);
+  if (endP - startP < maxVisible - 1) startP = Math.max(1, endP - maxVisible + 1);
+  if (startP > 1) { phtml += `<button onclick="goPage(1)" class="w-9 h-9 rounded-lg bg-white/5 hover:bg-white/10 text-slate-300 flex items-center justify-center text-sm transition">1</button>`; if(startP>2) phtml += `<span class="text-slate-600 text-sm px-1">...</span>`; }
+  for (let i = startP; i <= endP; i++) {
+    phtml += `<button onclick="goPage(${i})" class="w-9 h-9 rounded-lg ${i===curPage?'bg-sky-500 text-white':'bg-white/5 hover:bg-white/10 text-slate-300'} flex items-center justify-center text-sm font-medium transition">${i}</button>`;
+  }
+  if (endP < pages) { if(endP<pages-1) phtml += `<span class="text-slate-600 text-sm px-1">...</span>`; phtml += `<button onclick="goPage(${pages})" class="w-9 h-9 rounded-lg bg-white/5 hover:bg-white/10 text-slate-300 flex items-center justify-center text-sm transition">${pages}</button>`; }
+  phtml += `<button onclick="goPage(${curPage+1})" class="w-9 h-9 rounded-lg ${curPage===pages?'bg-white/5 text-slate-600 cursor-not-allowed':'bg-white/5 hover:bg-white/10 text-slate-300'} flex items-center justify-center text-sm transition" ${curPage===pages?'disabled':''}><i class="fas fa-chevron-right text-xs"></i></button>`;
+  pagination.innerHTML = phtml;
+}
+
+function goPage(p) {
+  const pages = Math.max(1, Math.ceil(getFiltered().length / PER_PAGE));
+  if (p < 1 || p > pages) return;
+  curPage = p;
+  render();
+  $('catalogue').scrollIntoView({behavior:'smooth', block:'start'});
+}
+
+function resetFilters() {
+  curCat='all'; curModel='all'; curSearch=''; curPage=1;
+  ['search','hdr-search','mob-search'].forEach(x => { if($(x)) $(x).value=''; });
+  $('sort').value='relevance';
+  document.querySelectorAll('[data-cat]').forEach(x => x.classList.remove('active'));
+  document.querySelector('[data-cat="all"]').classList.add('active');
+  document.querySelectorAll('[data-model]').forEach(x => x.classList.remove('active'));
+  document.querySelector('[data-model="all"]').classList.add('active');
+  render();
+}
+
+function filterByModel(m) {
+  curModel=m; curPage=1;
+  document.querySelectorAll('[data-model]').forEach(x => x.classList.remove('active'));
+  document.querySelector(`[data-model="${m}"]`)?.classList.add('active');
+  render();
+}
+
+// ═══════════════ CART ═══════════════
+function addToCart(id, qty=1) {
+  const p = products.find(x => x.id === id);
+  if (!p) return;
+  const existing = cart.find(x => x.id === id);
+  if (existing) existing.quantity += qty;
+  else cart.push({...p, quantity: qty});
+  saveCart();
+  updateCartCount();
+  toast(`${p.name} ajouté au panier`);
+}
+
+function updateCartCount() {
+  const c = cart.reduce((s,i) => s+i.quantity, 0);
+  cartCount.textContent = c;
+  cartCount.classList.toggle('hidden', c === 0);
+}
+
+function saveCart() { localStorage.setItem('jiCart', JSON.stringify(cart)); }
+
+function openCart() {
+  renderCartItems();
+  cartModal.classList.remove('hidden');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeCart() {
+  cartModal.classList.add('hidden');
+  document.body.style.overflow = '';
+}
+
+function renderCartItems() {
+  if (cart.length === 0) {
+    cartItems.innerHTML = `<div class="text-center py-16 text-slate-500"><i class="fas fa-shopping-cart text-3xl mb-3 opacity-40"></i><p class="text-sm">Votre panier est vide</p><button onclick="closeCart()" class="mt-4 px-5 py-2 bg-sky-500 hover:bg-sky-600 text-white rounded-lg text-xs font-medium transition">Continuer mes achats</button></div>`;
+    cartFooter.classList.add('hidden');
+    return;
+  }
+  cartFooter.classList.remove('hidden');
+  let total = 0;
+  cartItems.innerHTML = cart.map((item, i) => {
+    const t = item.price * item.quantity;
+    total += t;
+    const isFast = item.stock === 'fast';
+    return `<div class="flex gap-3 p-3 rounded-xl bg-white/[.03] border border-white/[.05] animate-fade-in">
+      <img src="${USE_REAL_IMAGES ? item.img : `https://placehold.co/80x80/${CAT_COLORS[item.cat]||'666'}/ffffff?text=${encodeURIComponent(item.name.substring(0,10))}`}" class="w-16 h-16 rounded-lg object-cover bg-[#1a1a1a] flex-shrink-0">
+      <div class="flex-1 min-w-0">
+        <div class="flex justify-between items-start"><h4 class="font-semibold text-xs text-white line-clamp-1">${item.name}</h4><button onclick="removeFromCart(${i})" class="p-1 hover:bg-red-500/10 rounded text-red-400 transition"><i class="fas fa-trash-alt text-[10px]"></i></button></div>
+        <p class="text-[10px] text-slate-600 font-mono mt-0.5">${item.ref}</p>
+        <div class="flex items-center justify-between mt-2">
+          <div class="flex items-center gap-1.5"><button onclick="updateQty(${i},-1)" class="w-6 h-6 rounded bg-white/5 hover:bg-white/10 flex items-center justify-center text-xs transition">-</button><span class="w-6 text-center text-xs font-medium">${item.quantity}</span><button onclick="updateQty(${i},1)" class="w-6 h-6 rounded bg-white/5 hover:bg-white/10 flex items-center justify-center text-xs transition">+</button></div>
+          <span class="font-bold text-sm text-white">${t.toLocaleString()} FCFA</span>
+        </div>
+        <span class="inline-flex items-center gap-1 mt-1 px-1.5 py-0.5 rounded text-[9px] font-medium ${isFast?'bg-emerald-500/10 text-emerald-400':'bg-amber-500/10 text-amber-400'}"><i class="fas fa-${isFast?'bolt':'globe'}"></i>${isFast?'48h':'7-15j'}</span>
+      </div>
+    </div>`;
+  }).join('');
+  cartTotal.textContent = total.toLocaleString() + ' FCFA';
+}
+
+function updateQty(i, d) {
+  cart[i].quantity += d;
+  if (cart[i].quantity < 1) cart.splice(i, 1);
+  saveCart(); renderCartItems(); updateCartCount();
+}
+
+function removeFromCart(i) {
+  const n = cart[i].name;
+  cart.splice(i, 1);
+  saveCart(); renderCartItems(); updateCartCount();
+  toast(`${n} retiré`);
+}
+
+function whatsappCheckout() {
+  if (!cart.length) return;
+  let msg = `Bonjour Joel Import,\n\nCOMMANDE :\n`;
+  cart.forEach(i => { msg += `• ${i.name} (${i.ref}) x${i.quantity} = ${i.price*i.quantity} FCFA\n`; });
+  const total = cart.reduce((s,i) => s+i.price*i.quantity, 0);
+  msg += `\nTOTAL : ${total} FCFA\nLivraison : ${cart.some(i=>i.stock==='fast')?'Stock rapide 48h':'Commande spéciale 7-15j'}\n\nMerci de confirmer.`;
+  window.open(`https://wa.me/237698976457?text=${encodeURIComponent(msg)}`, '_blank');
+  toast('Commande envoyée !');
+}
+
+// ═══════════════ PRODUCT MODAL ═══════════════
+function openPModal(id) {
+  const p = products.find(x => x.id === id);
+  if (!p) return;
+  const isFast = p.stock === 'fast';
+  const color = CAT_COLORS[p.cat] || '666';
+  const imgSrc = USE_REAL_IMAGES ? p.img : `https://placehold.co/600x400/${color}/ffffff?text=${encodeURIComponent(p.name)}`;
+  $('pmodal-content').innerHTML = `
+    <div class="grid md:grid-cols-2 gap-6">
+      <div class="rounded-xl overflow-hidden bg-[#1a1a1a]"><img src="${imgSrc}" class="w-full h-56 md:h-72 object-cover" onerror="this.src='https://placehold.co/600x400/${color}/ffffff?text=Image'"><span class="absolute top-3 right-3 ${isFast?'badge-fast':'badge-drop'} text-white px-3 py-1.5 rounded-full text-xs font-bold shadow flex items-center gap-1"><i class="fas fa-${isFast?'bolt':'globe'}"></i>${isFast?'48h':'7-15j'}</span></div>
+      <div class="space-y-4">
+        <div><span class="inline-block px-2.5 py-0.5 rounded text-[10px] font-medium uppercase ${isFast?'bg-emerald-500/10 text-emerald-400':'bg-amber-500/10 text-amber-400'}">${CAT_LABELS[p.cat]}</span><span class="inline-block px-2.5 py-0.5 rounded text-[10px] font-medium uppercase bg-white/5 text-slate-400 ml-1">${p.model}</span><h2 class="text-xl font-bold mt-2">${p.name}</h2><p class="text-sm text-slate-400 mt-1">${p.desc}</p></div>
+        <div class="bg-white/[.03] rounded-xl p-4 space-y-2.5 text-sm border border-white/[.05]">
+          <div class="flex justify-between"><span class="text-slate-500">Référence</span><span class="font-mono text-xs">${p.ref}</span></div>
+          <div class="flex justify-between"><span class="text-slate-500">Prix</span><span class="font-bold text-lg">${p.price.toLocaleString()} FCFA</span></div>
+          <div class="flex justify-between"><span class="text-slate-500">Livraison</span><span class="font-medium ${isFast?'text-emerald-400':'text-amber-400'}">${isFast?'2 jours (Dubaï)':'7-15 jours'}</span></div>
+          <div class="flex justify-between"><span class="text-slate-500">Stock</span><span class="${isFast?'text-emerald-400':'text-amber-400'}">${isFast?'En stock limité':'Sur commande'}</span></div>
+        </div>
+        <div class="flex gap-2.5">
+          <button onclick="addToCart(${p.id});closePModal()" class="flex-1 py-3 bg-sky-500 hover:bg-sky-600 text-white font-semibold rounded-xl transition flex items-center justify-center gap-2 text-sm"><i class="fas fa-cart-plus"></i>Ajouter au panier</button>
+          <a href="https://wa.me/237698976457?text=${encodeURIComponent(`Bonjour, je souhaite des infos sur : ${p.name} (${p.ref})`)}" target="_blank" class="px-4 py-3 bg-green-500 hover:bg-green-600 text-white rounded-xl transition flex items-center justify-center"><i class="fab fa-whatsapp text-lg"></i></a>
+        </div>
+        <p class="text-[10px] text-slate-600 text-center">${isFast?'Stock physique à Dubaï, expédition sous 24h':'Commande transmise au fournisseur sous 48h'}</p>
+      </div>
+    </div>`;
+  $('pmodal').classList.remove('hidden');
+  document.body.style.overflow = 'hidden';
+}
+
+function closePModal() {
+  $('pmodal').classList.add('hidden');
+  document.body.style.overflow = '';
+}
+
+// ═══════════════ TOAST ═══════════════
+function toast(msg) {
+  $('toast-msg').textContent = msg;
+  $('toast').classList.remove('hidden');
+  clearTimeout(toast._t);
+  toast._t = setTimeout(() => $('toast').classList.add('hidden'), 2500);
+}
+
+// Rendre openPModal accessible globalement (pour les onclick dans le grid)
+window.openPModal = openPModal;
+window.addToCart = addToCart;
+window.goPage = goPage;
+window.resetFilters = resetFilters;
+window.filterByModel = filterByModel;
+window.updateQty = updateQty;
+window.removeFromCart = removeFromCart;
+window.closeCart = closeCart;
+window.closePModal = closePModal;
+window.whatsappCheckout = whatsappCheckout;
+</script>
+</body>
+</html>
